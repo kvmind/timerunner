@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP server — connect TimeRunner to Claude, ChatGPT, Codex and Cursor</title>
+<meta name="description" content="Set up TimeRunner&#x27;s built-in MCP server in Claude, ChatGPT desktop, Codex, Cursor and VS Code: track time, log hours and draft invoices by asking.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="bg.js" defer></script>
+</head>
+<body>
+<div class="wrap narrow">
+<header><a class="brand" href="./"><img src="icon.png" alt="">TIMERUNNER</a><nav class="main"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></header>
+<h1>Connect TimeRunner to AI assistants</h1>
+<div class="meta">MCP server · TimeRunner for Mac</div>
+<p class="lead">TimeRunner has an MCP server built in. Switch it on and Claude, ChatGPT desktop, Codex, Cursor, VS Code or any other MCP client can start and stop timers, log time, create clients, projects and tasks, draft and issue invoices, set goals and reminders, attach files and run the focus timer — in your own words.</p>
+<h2>1. Switch it on</h2><p>Install <a href="https://apps.apple.com/app/id6834576295">TimeRunner from the Mac App Store</a> (macOS 14 or later), open <b>Settings → MCP</b> and switch the connector on. The buttons there do the setup below for you.</p>
+<h2>2. Add it to your tool</h2>
+<h3>Claude Desktop</h3>
+<p>In TimeRunner → Settings → MCP press <b>Claude Desktop</b>: TimeRunner saves <code>TimeRunner.mcpb</code> and opens it in Claude, which offers to install it.</p>
+<h3>Claude Code</h3>
+<pre><code>claude mcp add --scope user timerunner -- /Applications/TimeRunner.app/Contents/MacOS/TimeRunner --mcp</code></pre>
+<h3>Codex</h3>
+<pre><code>codex mcp add timerunner -- /Applications/TimeRunner.app/Contents/MacOS/TimeRunner --mcp</code></pre>
+<h3>VS Code</h3>
+<pre><code>code --add-mcp &#x27;{&quot;name&quot;:&quot;timerunner&quot;,&quot;type&quot;:&quot;stdio&quot;,&quot;command&quot;:&quot;/Applications/TimeRunner.app/Contents/MacOS/TimeRunner&quot;,&quot;args&quot;:[&quot;--mcp&quot;]}&#x27;</code></pre>
+<h3>Cursor, Windsurf, LM Studio, ChatGPT desktop and others</h3>
+<p>Settings → MCP has a button for Cursor; for the others, add this to the tool's MCP settings:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;timerunner&quot;: {
+      &quot;command&quot;: &quot;/Applications/TimeRunner.app/Contents/MacOS/TimeRunner&quot;,
+      &quot;args&quot;: [&quot;--mcp&quot;]
+    }
+  }
+}</code></pre>
+<h2>3. Ask</h2><p>“Start the timer on the landing page task.” “Log two hours yesterday on Mobile App for the API review.” “How many hours did I bill this month?” “Draft the December invoice for Mossgrove.” “Remind me to send the report on Friday at 10.”</p>
+<h2>Safe by default</h2><ul class="points"><li>Off until you switch it on; Read only turns every tool that changes data off.</li><li>Deleting works only with Allow deleting on, and the assistant asks you before each deletion and before issuing an invoice.</li><li>It runs over standard input/output inside the app's sandbox: no network port, nothing leaves your Mac.</li></ul>
+<p class="small">Every tool with what it does: <a href="https://github.com/kvmind/timerunner-mcp">github.com/kvmind/timerunner-mcp</a>. Official MCP Registry name: <code>io.github.kvmind/timerunner</code>.</p>
+<footer><span>© 2026 Kanstantsin Vaitsakhouski</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="support.html">Support</a></span></footer>
+</div>
+</body>
+</html>
